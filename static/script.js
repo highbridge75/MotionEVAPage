@@ -47,3 +47,14 @@ copyButton.addEventListener('click', () => {
     fallback();
   }
 });
+
+// the menu scrolls to its section without adding "#..." to the address, so a copied link opens the page at the top
+document.querySelectorAll('.site-nav a').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
