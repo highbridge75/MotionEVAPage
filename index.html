@@ -8,32 +8,63 @@
   <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
+  <nav class="site-nav">
+    <a href="#overview">Overview</a>
+    <a href="#videos">Videos</a>
+    <a href="#results">Results</a>
+    <a href="#citation">Citation</a>
+  </nav>
+
   <header class="hero">
-    <h1 class="title">MotionEVA</h1>
-    <p class="subtitle">Real-Time Streaming Text-to-Motion Synthesis<br>with Empirical Variational Autoencoders</p>
-    <p class="authors todo">[Authors]</p>
-    <p class="affiliations todo">[Affiliations]</p>
+    <h1 class="title">MotionEVA: Real-Time Streaming Text-to-Motion Synthesis<br>with Empirical Variational Autoencoders</h1>
+    <p class="authors">
+      <span>Riku Takahashi<sup>1</sup></span>
+      <span>Ryugo Morita<sup>2</sup></span>
+      <span>Stanislav Frolov<sup>2</sup></span>
+      <span>Brian Bernhard Moser<sup>2</sup></span>
+      <span>Ko Watanabe<sup>2</sup></span>
+      <span>Andreas Dengel<sup>2</sup></span>
+      <span>Jinjia Zhou<sup>1</sup></span>
+      <span>Kaede Shiohara<sup>3</sup></span>
+    </p>
+    <p class="affiliations">
+      <span><sup>1</sup>Hosei University</span>
+      <span><sup>2</sup>DFKI</span>
+      <span><sup>3</sup>The University of Tokyo</span>
+    </p>
     <nav class="links">
       <span class="button disabled" title="Coming soon">Paper (arXiv)</span>
       <a class="button" href="https://github.com/riku0311/MotionEVA">Code</a>
     </nav>
+    <div class="summary-row">
+      <div>
+        <p class="summary">MotionEVA is a streaming-native text-to-motion generation framework, producing high-fidelity motion with low latency and running in real time on CPUs.</p>
+        <p class="summary-note">First-Frame latency is the elapsed time from the input of a text prompt to the output of the first motion frame, measuring the response speed of a model. Offline and online results are measured on an NVIDIA A100 GPU and an AMD EPYC 7B13 CPU, respectively.</p>
+      </div>
+      <img class="summary-figure" src="static/images/fid_latency.svg" alt="FID versus First-Frame latency on BABEL">
+    </div>
   </header>
 
   <main>
-    <section>
+    <section id="realtime">
+      <h2>Real-Time Online Streaming Generation on CPUs</h2>
+      <p>Runs on an AMD EPYC 7B13 CPU (8 threads).</p>
+      <div class="player">
+        <video src="static/videos/demo.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
       <figure class="figure">
-        <img src="static/images/overview.png" alt="Overview of MotionEVA: (a) training and (b) inference">
+        <img src="static/images/overview.svg" alt="Overview of MotionEVA: (a) training and (b) inference, where (b) is animated step by step">
       </figure>
+      <p>(a) During training, the MotionEVA encoder learns the posterior distribution, while the decoder predicts the prompt-switching-informed prior distribution of the next latent and reconstructs the input motion from the preceding latents, injecting text conditions via cross-attention. (b) During inference, latents are autoregressively sampled from the predicted prior and decoded into motion in a streaming manner. This simultaneous motion decoding and next-latent prediction <strong>enables efficient generation with a single decoder step</strong>, unlike diffusion models that require iterative denoising.</p>
     </section>
 
-    <section>
-      <h2>Abstract</h2>
-      <p class="todo">[Abstract]</p>
-    </section>
-
-    <section>
-      <h2>Streaming Generation</h2>
-      <p>The prompts arrive one by one while the motion is being generated (bottom of each video).</p>
+    <section id="videos">
+      <h2>Online Streaming Generation</h2>
+      <p>The prompts arrive in real time while the motion is being generated on an AMD EPYC 7B13 CPU (8 threads).</p>
       <div class="player">
         <video id="player" src="static/videos/sample1.mp4" poster="static/posters/sample1.jpg"
                controls autoplay muted loop playsinline preload="metadata"></video>
@@ -41,15 +72,32 @@
       <div class="thumbs" id="thumbs"></div>
     </section>
 
-    <section>
-      <h2>Results</h2>
-      <p class="todo">[Tables]</p>
+    <section id="results">
+      <h2>Quantitative Results</h2>
+      <p>In the online evaluation under real-time constraints, MotionEVA achieves the best results on most metrics. We report the average over 10 runs with 95% confidence intervals. <strong>Bold</strong> and <u>underline</u> indicate the best and second-best results, respectively.</p>
+      <figure class="figure table-figure">
+        <img src="static/images/tab_babel.svg" alt="Quantitative results of streaming generation on BABEL">
+        <figcaption><strong>Quantitative Results of Streaming Generation on BABEL.</strong></figcaption>
+      </figure>
+      <figure class="figure table-figure">
+        <img src="static/images/tab_snapmogen.svg" alt="Quantitative results of long-horizon streaming generation on SnapMoGen">
+        <figcaption><strong>Quantitative Results of Long-Horizon Streaming Generation on SnapMoGen.</strong></figcaption>
+      </figure>
+    </section>
+
+    <section id="citation">
+      <h2>Citation</h2>
+      <div class="citation">
+        <button type="button" class="copy" id="copy-bibtex">Copy</button>
+        <pre class="bibtex"><code id="bibtex">@article{takahashi2026motioneva,
+  title   = {{MotionEVA}: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders},
+  author  = {Takahashi, Riku and Morita, Ryugo and Frolov, Stanislav and Moser, Brian Bernhard and Watanabe, Ko and Dengel, Andreas and Zhou, Jinjia and Shiohara, Kaede},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+      </div>
     </section>
   </main>
-
-  <footer>
-    <p>The code is available on <a href="https://github.com/riku0311/MotionEVA">GitHub</a>.</p>
-  </footer>
 
   <script src="static/script.js"></script>
 </body>

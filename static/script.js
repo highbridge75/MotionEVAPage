@@ -21,3 +21,29 @@ for (let i = 1; i <= COUNT; i += 1) {
   }
   thumbs.appendChild(button);
 }
+
+const copyButton = document.getElementById('copy-bibtex');
+
+copyButton.addEventListener('click', () => {
+  const text = document.getElementById('bibtex').textContent;
+  const done = () => {
+    copyButton.textContent = 'Copied';
+    setTimeout(() => {
+      copyButton.textContent = 'Copy';
+    }, 1500);
+  };
+  const fallback = () => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+    done();
+  };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+});
